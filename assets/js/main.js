@@ -1,4 +1,4 @@
-/* Interactive enhancements for the Stranger Things Netflix template */
+/* Interactive enhancements for the Hawkins Archive */
 
 (function () {
   "use strict";
@@ -6,10 +6,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initCarouselButtons();
     initVideoPreviewModal();
-    initPlanSelection();
-    initEmailForms();
     initSeasonSelector();
-    initCookiePreferencesLink();
     initOfflineIconFallbacks();
   });
 
@@ -114,61 +111,13 @@
         modalTitle.textContent = textParts[textParts.length - 1] || "Stranger Things";
         modalMeta.textContent =
           (textParts.length > 1 ? textParts.slice(0, -1).join(" · ") + " — " : "") +
-          "Static preview mode (video streaming requires an active Netflix session).";
+          "Still image from the fan guide.";
         backdrop.classList.add("is-open");
       });
     });
   }
 
-  /* 3. Plan card selection */
-  function initPlanSelection() {
-    var plansSection = document.getElementById("lodp-plans");
-    if (!plansSection) return;
-
-    var planButtons = plansSection.querySelectorAll("button");
-    planButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        planButtons.forEach(function (b) {
-          b.classList.remove("nf-plan-selected");
-        });
-        btn.classList.add("nf-plan-selected");
-        var heading = btn.querySelector("h3");
-        if (heading) {
-          showToast("Selected plan: " + heading.textContent.trim());
-        }
-      });
-    });
-  }
-
-  /* 4. Email signup form validation */
-  function initEmailForms() {
-    document.querySelectorAll('form[data-uia="cta-email-form"]').forEach(function (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var input = form.querySelector('input[type="email"], input[data-uia="email-input"]');
-        var email = input ? input.value.trim() : "";
-
-        var feedback = form.parentElement.querySelector(".nf-form-feedback");
-        if (!feedback) {
-          feedback = document.createElement("div");
-          feedback.className = "nf-form-feedback";
-          form.parentElement.appendChild(feedback);
-        }
-
-        var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        if (!valid) {
-          feedback.className = "nf-form-feedback nf-form-feedback--error";
-          feedback.textContent = "Please enter a valid email address.";
-          if (input) input.focus();
-        } else {
-          feedback.className = "nf-form-feedback nf-form-feedback--success";
-          feedback.textContent = "Thanks! Demo signup captured for " + email + ".";
-        }
-      });
-    });
-  }
-
-  /* 5. Season selector feedback */
+  /* 3. Season selector feedback */
   function initSeasonSelector() {
     var select = document.querySelector('select[name="seasonSelect"]');
     var episodesSection = document.getElementById("episodes");
@@ -210,17 +159,7 @@
     });
   }
 
-  /* 6. Cookie Preferences anchor */
-  function initCookiePreferencesLink() {
-    document.querySelectorAll('a[href="#cookie-preferences"]').forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        showToast("Cookie preferences are disabled in this local static template.");
-      });
-    });
-  }
-
-  /* 7. Fallback inline SVGs for UI icon spans */
+  /* 4. Fallback inline SVGs for UI icon spans */
   function initOfflineIconFallbacks() {
     var iconContainers = document.querySelectorAll(
       '[data-uia="icon-button+icon-wrapper"] span, [data-uia="season-selector"] span[role="img"], [data-uia="language-picker+container"] span[role="img"]'

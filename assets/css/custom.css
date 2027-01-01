@@ -1,13 +1,10 @@
-/* Custom fixes & interactive enhancements for Stranger Things Netflix template */
-
 html {
   scroll-behavior: smooth;
 }
 
 #lodp-trailers,
 #episodes,
-#lodp-more-to-watch,
-#lodp-plans {
+#lodp-more-to-watch {
   scroll-margin-top: 72px;
 }
 
@@ -20,35 +17,6 @@ html {
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
-}
-
-/* Selected plan card highlight */
-#lodp-plans button.nf-plan-selected {
-  outline: 2px solid #e50914;
-  outline-offset: 2px;
-  box-shadow: 0 0 24px rgba(229, 9, 20, 0.35);
-}
-
-/* Inline form feedback */
-.nf-form-feedback {
-  margin-top: 10px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: 4px;
-  line-height: 1.4;
-}
-
-.nf-form-feedback--error {
-  background: rgba(229, 9, 20, 0.16);
-  color: #ff6b6b;
-  border: 1px solid rgba(229, 9, 20, 0.45);
-}
-
-.nf-form-feedback--success {
-  background: rgba(46, 204, 113, 0.15);
-  color: #6ee7b7;
-  border: 1px solid rgba(46, 204, 113, 0.4);
 }
 
 /* Trailer / Video preview modal */
@@ -174,3 +142,37 @@ html {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+.archive {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 18px 5%;
+  background: #101923;
+  color: white;
+  border-bottom: 1px solid #395963;
+}
+.archive strong {
+  font: bold 1.45rem Georgia, serif;
+  color: #93eadc;
+}
+.archive p {
+  margin: 0;
+  font: 600 1rem/1.5 system-ui, sans-serif;
+}
+.archive nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.archive nav a {
+  color: white;
+  font: 500 .95rem system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.archive nav a:hover { color: #93eadc; }
