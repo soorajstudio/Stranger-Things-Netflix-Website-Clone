@@ -10,25 +10,10 @@
     initOfflineIconFallbacks();
   });
 
-  function showToast(message) {
-    let toast = document.querySelector(".nf-toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "nf-toast";
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    clearTimeout(toast._timer);
-    toast._timer = setTimeout(function () {
-      toast.classList.remove("is-visible");
-    }, 3000);
-  }
-
   /* 1. Carousel Previous / Next scroll buttons */
   function initCarouselButtons() {
     var buttons = document.querySelectorAll(
-      'button[aria-label="Next"], button[aria-label="Previous"], button[aria-label="Next navigation options"], button[aria-label="Previous navigation options"]'
+      'button[aria-label="Next"], button[aria-label="Previous"]'
     );
 
     buttons.forEach(function (btn) {
@@ -136,9 +121,9 @@
     };
 
     select.addEventListener("change", function () {
-      var val = select.value || select.options[select.selectedIndex].text;
+      var season = select.options[select.selectedIndex].text;
       var note = episodesSection.querySelector(".nf-season-note");
-      var summary = seasonSummaries[val] || "";
+      var summary = seasonSummaries[season] || "";
 
       if (!summary) {
         if (note) note.remove();
@@ -162,7 +147,7 @@
   /* 4. Fallback inline SVGs for UI icon spans */
   function initOfflineIconFallbacks() {
     var iconContainers = document.querySelectorAll(
-      '[data-uia="icon-button+icon-wrapper"] span, [data-uia="season-selector"] span[role="img"], [data-uia="language-picker+container"] span[role="img"]'
+      '[data-uia="icon-button+icon-wrapper"] span, [data-uia="season-selector"] span[role="img"]'
     );
     iconContainers.forEach(function (span) {
       if (span.querySelector("svg")) return;
